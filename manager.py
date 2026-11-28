@@ -1,101 +1,115 @@
+"""Inicia los 11 agentes en orden de dorsal y supervisa sus procesos"""
+import argparse
+from dataclasses import dataclass
+from datetime import datetime
 import json
-import os
+from pathlib import Path
+import re
+import signal
 import subprocess
 import sys
-import threading
 import time
 
-ROLES = {"goalkeeper": 1, "defender": 4, "attacker": 6}
+from players.base_player import save_json
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-LOG_DIR = os.path.join(BASE_DIR, "logs")
-LAUNCH_DELAY = 0.4    # el servidor numera por orden de conexion lanzar en orden
-RESTART_DELAY = 2.0   # evita bucles de reinicio muy rapidos
+ROOT = Path(__file__).resolve().parent
+ROLES = ['goalkeeper'] + ['defender'] * 4 + ['attacker'] * 6
 
+@dataclass
+class Slot:
+    number: int
+    role: str
+    restarts: int = 0
+    process: subprocess.Popen = None
 
-def launch_player(role, number):
-    """Lanza un jugador y devuelve un diccionario con informacion."""
-    path = os.path.join(BASE_DIR, "players", f"{role}.py")
-    proc = subprocess.Popen(
-        [sys.executable, "-u", path, str(number), role],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,   # un solo flujo: no se bloquea leyendo stderr
-        text=True,
-        bufsize=1,
-        cwd=BASE_DIR,
-    )
-    print(f"  -> {role.capitalize()} #{number} pid={proc.pid}", flush=True)
-    return {"proc": proc, "number": number, "role": role, "restarts": 0}
+def launch_player(slot, args, folder):
+    attempt = folder if not slot.restarts else folder / f'reinicio_{slot.restarts}'
+    attempt.mkdir(exist_ok=True)
+    cmd = [sys.executable, '-m', 'players.' + slot.role, str(slot.number),
+           '--team', args.team, '--host', args.host, '--port', str(args.port),
+           '--log-dir', str(attempt)]
+    if slot.restarts:
+        cmd.append('--reconnect')
+    slot.process = subprocess.Popen(cmd, cwd=ROOT)
+    return attempt / f'player_{slot.number}.json'
 
+def cleanup(slots):
+    for slot in slots:
+        if slot.process and slot.process.poll() is None:
+            slot.process.terminate()
+    for slot in slots:
+        if slot.process:
+            try:
+                slot.process.wait(timeout=2)
+            except subprocess.TimeoutExpired:
+                slot.process.kill()
+                slot.process.wait()
 
-def monitor_process(player):
-    """Muestra la salida de un jugador en tiempo real."""
-    for line in player["proc"].stdout:
-        print(line.rstrip(), flush=True)
+def run_team(args):
+    folder = Path(args.log_dir).resolve() / (args.team + '-' + datetime.now().strftime('%Y%m%d-%H%M%S-%f'))
+    folder.mkdir(parents=True)
+    print(f'Registros del equipo: {folder}', flush=True)
+    slots = [Slot(i, role) for i, role in enumerate(ROLES, 1)]
+    started = time.monotonic()
+    status = 'error'
+    try:
+        for slot in slots:
+            marker = launch_player(slot, args, folder)
+            deadline = time.monotonic() + 12
+            while not marker.exists() and slot.process.poll() is None and time.monotonic() < deadline:
+                time.sleep(0.025)
+            if not marker.exists() or json.loads(marker.read_text())['status'] != 'connected':
+                raise RuntimeError(f'No se confirmó el dorsal {slot.number}. Revisa el servidor, el puerto y el nombre del equipo.')
+        print(f'{args.team}: 11/11 dorsales confirmados.', flush=True)
+        finish_deadline = None
+        while True:
+            codes = [slot.process.poll() for slot in slots]
+            if all(code == 0 for code in codes):
+                status = 'time_up'
+                return 0
+            if 0 in codes:
+                if finish_deadline is None:
+                    finish_deadline = time.monotonic() + 8
+                if time.monotonic() > finish_deadline:
+                    raise RuntimeError('Hubo señal de fin, pero faltan confirmaciones de jugadores.')
+            else:
+                for slot, code in zip(slots, codes):
+                    if code is not None:
+                        if slot.restarts >= 2:
+                            raise RuntimeError(f'Reconexión agotada para #{slot.number}.')
+                        slot.restarts += 1
+                        print(f'#{slot.number}: reconexión {slot.restarts} con el mismo dorsal.', flush=True)
+                        launch_player(slot, args, folder)
+            time.sleep(0.15)
+    except KeyboardInterrupt:
+        status = 'interrumpido'
+        return 130
+    finally:
+        cleanup(slots)
+        save_json(folder / 'manager.json', dict(team=args.team, status=status, seconds=round(time.monotonic()-started,1),
+                  restarts={f'{s.role}-{s.number}':s.restarts for s in slots},
+                  total_restarts=sum(s.restarts for s in slots)))
 
-
-def start_monitor(player):
-    threading.Thread(target=monitor_process, args=(player,), daemon=True).start()
-
-
-def save_manager_metrics(processes, t0):
-    """Guarda reinicios por jugador (metrica de estabilidad)."""
-    os.makedirs(LOG_DIR, exist_ok=True)
-    data = {
-        "seconds": round(time.time() - t0, 1),
-        "restarts": {f"{p['role']}-{p['number']}": p["restarts"] for p in processes},
-        "total_restarts": sum(p["restarts"] for p in processes),
-    }
-    with open(os.path.join(LOG_DIR, "manager.json"), "w") as f:
-        json.dump(data, f, indent=2)
-
+def stop(signum, frame):
+    raise KeyboardInterrupt
 
 def main():
-    processes = []
-    t0 = time.time()
-
-    number = 1
-    plan = [("goalkeeper", ROLES["goalkeeper"]),
-            ("defender", ROLES["defender"]),
-            ("attacker", ROLES["attacker"])]
-    for role, count in plan:
-        for _ in range(count):
-            p = launch_player(role, number)
-            start_monitor(p)
-            processes.append(p)
-            number += 1
-            time.sleep(LAUNCH_DELAY)
-
-    print("\nTodos los jugadores lanzados. Monitoreando... (Ctrl+C para salir)\n",
-          flush=True)
-
-    # Bucle de reinicio automatico
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--team', default='LosTroncos')
+    cli.add_argument('--host', default='127.0.0.1')
+    cli.add_argument('--port', type=int, default=6000)
+    cli.add_argument('--log-dir', default='logs/equipos')
+    args = cli.parse_args()
+    if not re.fullmatch(r'[A-Za-z0-9_-]{1,15}', args.team):
+        cli.error('Usa un nombre de equipo de 1 a 15 caracteres: letras ASCII, números, guion o guion bajo.')
+    if not 1 <= args.port <= 65535:
+        cli.error('Puerto fuera de rango.')
+    signal.signal(signal.SIGTERM, stop)
     try:
-        while True:
-            time.sleep(1)
-            for i, player in enumerate(processes):
-                if player["proc"].poll() is not None:  # proceso muerto
-                    print(f"[manager] {player['role']}-{player['number']} murio "
-                          f"(codigo {player['proc'].returncode}). Reiniciando...",
-                          flush=True)
-                    time.sleep(RESTART_DELAY)
-                    restarts = player["restarts"] + 1
-                    new_player = launch_player(player["role"], player["number"])
-                    new_player["restarts"] = restarts
-                    start_monitor(new_player)
-                    processes[i] = new_player
-    except KeyboardInterrupt:
-        print("\nCerrando todos los jugadores...", flush=True)
-        for player in processes:
-            player["proc"].terminate()      # SIGTERM cada jugador guarda sus metricas
-        for player in processes:
-            try:
-                player["proc"].wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                player["proc"].kill()
-        save_manager_metrics(processes, t0)
-        print("Hecho. Metricas en logs/", flush=True)
+        return run_team(args)
+    except (OSError, RuntimeError) as exc:
+        print(exc, file=sys.stderr)
+        return 1
 
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    sys.exit(main())

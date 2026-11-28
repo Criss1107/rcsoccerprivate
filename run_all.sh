@@ -1,7 +1,4 @@
-#!/bin/bash
-
-# Activar venv si quieres
-# source venv/bin/activate
-
-echo "Iniciando robot soccer..."
-python3 manager.py
+#!/usr/bin/env bash
+set -eu
+cd "$(dirname "$0")"
+exec python3 manager.py "$@"
