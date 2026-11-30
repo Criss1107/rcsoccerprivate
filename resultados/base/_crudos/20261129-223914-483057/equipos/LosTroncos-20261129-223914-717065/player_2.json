@@ -1,0 +1,20 @@
+{
+  "team": "LosTroncos",
+  "role": "defender",
+  "unum": 2,
+  "side": "l",
+  "status": "time_up",
+  "last_visual_cycle": 2998,
+  "seconds": 351.6,
+  "counters": {
+    "cycles": 2003,
+    "state_changes": 36
+  },
+  "state_cycles": {
+    "RESTART": 28,
+    "COVER": 1954,
+    "SEARCH": 12
+  },
+  "latency_ms_mean": 0.554,
+  "latency_ms_max": 2.765
+}

@@ -1,0 +1,19 @@
+Registros del equipo: /home/evelyn/Escritorio/rcsoccerprivate/resultados/combo/_crudos/20261130-084523-938344/equipos/LosTroncos-20261130-084525-872870
+[GOALKEEPER #1] conectado: lado=r dorsal=1 modo=before_kick_off
+[DEFENDER #2] conectado: lado=r dorsal=2 modo=before_kick_off
+[DEFENDER #3] conectado: lado=r dorsal=3 modo=before_kick_off
+[DEFENDER #4] conectado: lado=r dorsal=4 modo=before_kick_off
+[DEFENDER #5] conectado: lado=r dorsal=5 modo=before_kick_off
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/evelyn/Escritorio/rcsoccerprivate/players/attacker.py", line 16, in <module>
+    from tactica import shot_target       # en la rama "else"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'tactica'
+[DEFENDER #5] fin
+[GOALKEEPER #1] fin
+[DEFENDER #4] fin
+[DEFENDER #3] fin
+[DEFENDER #2] fin
+No se confirmó el dorsal 6. Revisa el servidor, el puerto y el nombre del equipo.

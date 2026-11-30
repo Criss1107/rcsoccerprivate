@@ -1,0 +1,7 @@
+partido,lado,rival,GF,GC,dif,reinicios,formato_ok,nota
+1,local,Visitante,4,3,1,0,True,
+2,visitante,Visitante,1,0,1,0,True,
+3,local,Visitante,1,7,-6,0,True,
+4,visitante,Visitante,3,2,1,0,True,
+5,local,Visitante,2,1,1,0,True,
+6,visitante,Visitante,3,3,0,0,True,

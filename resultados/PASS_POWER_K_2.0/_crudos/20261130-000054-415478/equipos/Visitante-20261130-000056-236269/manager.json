@@ -1,0 +1,19 @@
+{
+  "team": "Visitante",
+  "status": "time_up",
+  "seconds": 332.8,
+  "restarts": {
+    "goalkeeper-1": 0,
+    "defender-2": 0,
+    "defender-3": 0,
+    "defender-4": 0,
+    "defender-5": 0,
+    "attacker-6": 0,
+    "attacker-7": 0,
+    "attacker-8": 0,
+    "attacker-9": 0,
+    "attacker-10": 0,
+    "attacker-11": 0
+  },
+  "total_restarts": 0
+}

@@ -1,0 +1,38 @@
+{
+  "equipos": [
+    "LosTroncos",
+    "Visitante"
+  ],
+  "goles": [
+    1,
+    5
+  ],
+  "ciclo_final": 3000,
+  "saque_segundo_tiempo": true,
+  "cuadros_por_tiempo": [
+    1599,
+    1699
+  ],
+  "minimo_jugadores_por_lado": [
+    [
+      11,
+      11
+    ],
+    [
+      11,
+      11
+    ]
+  ],
+  "observaciones": [],
+  "formato_verificado": true,
+  "rcg": "20261129-232641-928661/20261129232641-LosTroncos_1-vs-Visitante_5.rcg",
+  "salida_equipos": [
+    0,
+    0
+  ],
+  "reinicios_por_equipo": {
+    "LosTroncos": 0,
+    "Visitante": 0
+  },
+  "cierre_limpio": true
+}

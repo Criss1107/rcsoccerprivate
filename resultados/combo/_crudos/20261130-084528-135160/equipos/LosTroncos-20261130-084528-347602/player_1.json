@@ -1,0 +1,15 @@
+{
+  "team": "LosTroncos",
+  "role": "goalkeeper",
+  "unum": 1,
+  "side": "l",
+  "status": "interrumpido",
+  "last_visual_cycle": 0,
+  "seconds": 0.9,
+  "counters": {
+    "cycles": 1
+  },
+  "state_cycles": {},
+  "latency_ms_mean": 1.016,
+  "latency_ms_max": 1.016
+}

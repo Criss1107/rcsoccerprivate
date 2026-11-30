@@ -1,0 +1,29 @@
+{
+  "team": "Visitante",
+  "role": "goalkeeper",
+  "unum": 1,
+  "side": "l",
+  "status": "time_up",
+  "last_visual_cycle": 2998,
+  "seconds": 349.4,
+  "counters": {
+    "cycles": 2003,
+    "state_changes": 142,
+    "catches": 4,
+    "confirmed_catches": 4,
+    "kicks": 6,
+    "restart_kicks": 4,
+    "clearances": 2
+  },
+  "state_cycles": {
+    "RESTART": 11,
+    "POSITION": 1871,
+    "CATCH": 4,
+    "SUPPORT": 32,
+    "SEARCH": 67,
+    "CLEAR": 2,
+    "RETURN": 7
+  },
+  "latency_ms_mean": 0.677,
+  "latency_ms_max": 1.355
+}

@@ -1,0 +1,99 @@
+Registros de este partido: /home/evelyn/Escritorio/rcsoccerprivate/resultados/base/_crudos/20261129-230741-086301/20261129-230741-162343
+rcssserver-19.0.0
+
+Copyright (C) 1995, 1996, 1997, 1998, 1999 Electrotechnical Laboratory.
+2000 - RoboCup Soccer Simulator Maintenance Group.
+
+Simulator Random Seed: 1796011661
+CSVSaver: Ready
+STDOutSaver: Ready
+Using simulator's random seed as Hetero Player Seed: 1796011661
+wind factor: rand: 0.000000, vector: (0.000000, 0.000000)
+
+Hit CTRL-C to exit
+Waiting for players to connect
+A new (v15) player (Visitante 1) connected.
+A new (v15) player (Visitante 2) connected.
+A new (v15) player (Visitante 3) connected.
+A new (v15) player (Visitante 4) connected.
+A new (v15) player (Visitante 5) connected.
+A new (v15) player (Visitante 6) connected.
+A new (v15) player (Visitante 7) connected.
+A new (v15) player (Visitante 8) connected.
+A new (v15) player (Visitante 9) connected.
+A new (v15) player (Visitante 10) connected.
+A new (v15) player (Visitante 11) connected.
+A new (v15) player (LosTroncos 1) connected.
+A new (v15) player (LosTroncos 2) connected.
+A new (v15) player (LosTroncos 3) connected.
+A new (v15) player (LosTroncos 4) connected.
+A new (v15) player (LosTroncos 5) connected.
+A new (v15) player (LosTroncos 6) connected.
+A new (v15) player (LosTroncos 7) connected.
+A new (v15) player (LosTroncos 8) connected.
+A new (v15) player (LosTroncos 9) connected.
+A new (v15) player (LosTroncos 10) connected.
+A new (v15) player (LosTroncos 11) connected.
+Waiting to kick off
+rcssserver changes (player Visitante 2) to type 1
+rcssserver changes (player Visitante 3) to type 2
+rcssserver changes (player Visitante 4) to type 3
+rcssserver changes (player Visitante 5) to type 4
+rcssserver changes (player Visitante 6) to type 5
+rcssserver changes (player Visitante 7) to type 6
+rcssserver changes (player Visitante 8) to type 7
+rcssserver changes (player Visitante 9) to type 8
+rcssserver changes (player Visitante 10) to type 9
+rcssserver changes (player Visitante 11) to type 10
+rcssserver changes (player LosTroncos 2) to type 1
+rcssserver changes (player LosTroncos 3) to type 2
+rcssserver changes (player LosTroncos 4) to type 3
+rcssserver changes (player LosTroncos 5) to type 4
+rcssserver changes (player LosTroncos 6) to type 5
+rcssserver changes (player LosTroncos 7) to type 6
+rcssserver changes (player LosTroncos 8) to type 7
+rcssserver changes (player LosTroncos 9) to type 8
+rcssserver changes (player LosTroncos 10) to type 9
+rcssserver changes (player LosTroncos 11) to type 10
+Kick_off_left
+Waiting to kick off
+Kick_off_right
+Waiting after end of match
+A player disconnected : (LosTroncos 11)
+A player disconnected : (Visitante 2)
+A player disconnected : (Visitante 10)
+A player disconnected : (Visitante 11)
+A player disconnected : (LosTroncos 7)
+A player disconnected : (LosTroncos 4)
+A player disconnected : (LosTroncos 8)
+A player disconnected : (LosTroncos 2)
+A player disconnected : (LosTroncos 3)
+A player disconnected : (Visitante 9)
+A player disconnected : (Visitante 1)
+A player disconnected : (LosTroncos 5)
+A player disconnected : (Visitante 5)
+A player disconnected : (Visitante 7)
+A player disconnected : (Visitante 3)
+A player disconnected : (LosTroncos 6)
+A player disconnected : (Visitante 4)
+A player disconnected : (LosTroncos 1)
+A player disconnected : (LosTroncos 9)
+A player disconnected : (Visitante 6)
+A player disconnected : (LosTroncos 10)
+A player disconnected : (Visitante 8)
+
+Game Over. Exiting...
+
+Saving Results:
+	CSVSaver: saving...
+	CSVSaver: ...disabled
+	STDOutSaver: saving...
+
+Game Results:
+	2026-11-29 23:07:41
+	'Visitante' vs 'LosTroncos'
+	Score: 3 - 3
+ 
+	STDOutSaver: ...saved
+
+Saving Results Complete

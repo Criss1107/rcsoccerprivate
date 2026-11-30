@@ -13,14 +13,14 @@ class Torneo(unittest.TestCase):
         players = ' '.join(f'(({s} {i}) 0 0x1 0 0)' for s in 'lr' for i in range(1,active+1))
         with path.open('w') as f:
             print('ULG5\n(server_param (half_time 150)(simulator_step 100)(nr_normal_halfs 2)(nr_extra_halfs 0))', file=f)
-            print('(team 1 Visitante 0 0)\n(playmode 1 kick_off_l)', file=f)
+            print('(team 1 LosTroncos Visitante 0 0)\n(playmode 1 kick_off_l)', file=f)
             for cycle in range(1,3000):
                 if cycle == 1501:
                     print('(playmode 1501 kick_off_r)', file=f)
                 if cycle != skip:
                     print(f'(show {cycle} ((b) 0 0 0 0) {players})', file=f)
             if end:
-                print('(playmode 3000 time_over)\n(team 3000 Visitante 3 2)', file=f)
+                print('(playmode 3000 time_over)\n(team 3000 LosTroncos Visitante 3 2)', file=f)
         return path
 
     def test_lee_marcador_y_dos_tiempos(self):

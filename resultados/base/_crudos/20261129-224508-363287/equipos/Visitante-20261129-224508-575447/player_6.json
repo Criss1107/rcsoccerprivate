@@ -1,0 +1,21 @@
+{
+  "team": "Visitante",
+  "role": "attacker",
+  "unum": 6,
+  "side": "l",
+  "status": "time_up",
+  "last_visual_cycle": 2998,
+  "seconds": 320.1,
+  "counters": {
+    "cycles": 2001,
+    "state_changes": 782
+  },
+  "state_cycles": {
+    "RESTART": 38,
+    "SEARCH": 794,
+    "SUPPORT": 1037,
+    "CHASE": 129
+  },
+  "latency_ms_mean": 0.485,
+  "latency_ms_max": 1.506
+}

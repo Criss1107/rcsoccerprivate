@@ -1,4 +1,4 @@
-"""Ejecuta un amistoso local 11 vs 11 y guarda un archivo rcg para ver el partido ya jugado"""
+#aqui ejecutamos un amistoso local 11 vs 11 y guarda un archivo rcg para ver el partido ya jugado
 import argparse
 from datetime import datetime
 import json
@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import time
+import socket
 
 from torneo import read_match
 
@@ -20,6 +21,20 @@ def wait_for_line(path, text, process, seconds):
         time.sleep(0.1)
     raise RuntimeError(f'No se confirmó «{text}». Consulta {path}.')
 
+def wait_for_port(port, process, seconds):
+
+    deadline = time.monotonic() + seconds
+    while process.poll() is None and time.monotonic() < deadline:
+        probe = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            probe.bind(('', port))
+        except OSError:
+            return
+        finally:
+            probe.close()
+        time.sleep(0.1)
+    raise RuntimeError(f'El servidor no abrió el puerto {port}. Consulta server.log.')
+
 def match(args):
     executable = (shutil.which(args.bin) or args.bin) if args.bin else (
         shutil.which('rcssserver') or str(Path.home()/'robocup2d/tools/rcssserver'))
@@ -30,19 +45,23 @@ def match(args):
     print(f'Carpeta del amistoso: {folder}', flush=True)
     processes = []
 
-    def start(name, command):
+    def start(name, command, cwd=ROOT):
         path = folder / f'{name}.log'
         with path.open('w') as log:
-            p = subprocess.Popen([sys.executable,'-u',*command], cwd=ROOT, stdout=log, stderr=subprocess.STDOUT)
+            p = subprocess.Popen([sys.executable,'-u',*command], cwd=cwd, stdout=log, stderr=subprocess.STDOUT)
         processes.append(p)
         return path,p
 
     try:
         log, server = start('server',['torneo.py','servidor','--bin',executable,'--port',str(args.port),'--logs',str(folder)])
-        wait_for_line(log,'Hit CTRL-C to exit',server,20)
+        wait_for_port(args.port, server, 20)
         teams = []
-        for name in ('LosTroncos','Visitante'):
-            log,p = start(name,['manager.py','--team',name,'--port',str(args.port),'--log-dir',str(folder/'equipos')])
+        rival_root = Path(args.rival_dir).resolve() if args.rival_dir else ROOT
+        order = [('LosTroncos', ROOT), (args.rival_name, rival_root)]
+        if args.swap:
+            order.reverse() #el primero en conectarse queda a la izquierda (local)
+        for name, cwd in order:
+            log,p = start(name,['manager.py','--team',name,'--port',str(args.port),'--log-dir',str(folder/'equipos')], cwd)
             wait_for_line(log,'11/11',p,35)
             teams.append(p)
             print(f'{name}: 11/11 conectados.', flush=True)
@@ -83,6 +102,9 @@ def main():
     cli.add_argument('--bin',help='Ruta al servidor oficial o a su lanzador.')
     cli.add_argument('--port',type=int,default=6000)
     cli.add_argument('--logs',default=str(ROOT/'logs'/'amistosos'))
+    cli.add_argument('--rival-dir',help='Carpeta de la versión anterior (con su manager.py). Sin esto, el rival es esta misma versión.')
+    cli.add_argument('--rival-name',default='Visitante')
+    cli.add_argument('--swap',action='store_true',help='LosTroncos juega de visitante (derecha).')
     try:
         return match(cli.parse_args())
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as exc:

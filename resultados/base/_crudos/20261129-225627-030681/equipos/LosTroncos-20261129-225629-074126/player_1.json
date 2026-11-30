@@ -1,0 +1,27 @@
+{
+  "team": "LosTroncos",
+  "role": "goalkeeper",
+  "unum": 1,
+  "side": "r",
+  "status": "time_up",
+  "last_visual_cycle": 2999,
+  "seconds": 336.0,
+  "counters": {
+    "cycles": 2003,
+    "state_changes": 30,
+    "catches": 2,
+    "confirmed_catches": 2,
+    "kicks": 2,
+    "restart_kicks": 2
+  },
+  "state_cycles": {
+    "RESTART": 11,
+    "SEARCH": 13,
+    "POSITION": 1931,
+    "RETURN": 23,
+    "CATCH": 2,
+    "SUPPORT": 16
+  },
+  "latency_ms_mean": 0.627,
+  "latency_ms_max": 1.444
+}

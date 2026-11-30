@@ -1,4 +1,4 @@
-"""Inicia los 11 agentes en orden de dorsal y supervisa sus procesos"""
+
 import argparse
 from dataclasses import dataclass
 from datetime import datetime

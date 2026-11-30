@@ -1,0 +1,40 @@
+Registros de este partido: /home/evelyn/Escritorio/rcsoccerprivate/resultados/TIRO_ESQUINA_1/_crudos/20261130-084501-819319/20261130-084501-941432
+rcssserver-19.0.0
+
+Copyright (C) 1995, 1996, 1997, 1998, 1999 Electrotechnical Laboratory.
+2000 - RoboCup Soccer Simulator Maintenance Group.
+
+Simulator Random Seed: 1796046301
+CSVSaver: Ready
+STDOutSaver: Ready
+Using simulator's random seed as Hetero Player Seed: 1796046301
+wind factor: rand: 0.000000, vector: (0.000000, 0.000000)
+
+Hit CTRL-C to exit
+Waiting for players to connect
+A new (v15) player (LosTroncos 1) connected.
+A new (v15) player (LosTroncos 2) connected.
+A new (v15) player (LosTroncos 3) connected.
+A new (v15) player (LosTroncos 4) connected.
+A new (v15) player (LosTroncos 5) connected.
+A player disconnected : (LosTroncos 5)
+A player disconnected : (LosTroncos 2)
+A player disconnected : (LosTroncos 1)
+A player disconnected : (LosTroncos 4)
+A player disconnected : (LosTroncos 3)
+
+Server Killed. Exiting...
+
+Saving Results:
+	CSVSaver: saving...
+	CSVSaver: ...disabled
+	STDOutSaver: saving...
+
+Game Results:
+	2026-11-30 08:45:01
+	'LosTroncos' vs null
+	Score: 0 - 0
+ 
+	STDOutSaver: ...saved
+
+Saving Results Complete

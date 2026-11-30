@@ -1,15 +1,24 @@
+import os
+
 if __package__:
     from .base_player import BasePlayer, player_cli
     from .perception import World, dist_between
+    from .tactica import shot_target
 else:
     from base_player import BasePlayer, player_cli
     from perception import World, dist_between
+    from tactica import shot_target
+
+TIRO_ESQUINA = os.environ.get("TIRO_ESQUINA", "0") == "1" #1 = tirar al lado libre de la porteria
 
 KICKABLE = 1.0 #alcance de pateo aprox
 SHOOT_RANGE = 25.0 #distancia maxima a la porteria para tirar
 SEARCH_TURN = 60 #grados al buscar la pelota
 RECEIVER = 7 #receptor designado tras un saque inicial propio
 RECEIVER_CYCLES = 25
+SHOOT_RANGE = float(os.environ.get("SHOOT_RANGE", 25.0)) #distancia maxima a la porteria para tirar
+PASS_POWER_K = float(os.environ.get("PASS_POWER_K", 2.5)) #factor de potencia de pase
+
 
 
 def clamp(v, lo, hi):
@@ -49,7 +58,7 @@ class Attacker(BasePlayer):
             self.set_state("SHOOT")
             self.m["kicks"] += 1
             self.m["shots"] += 1
-            return self.send(f"(kick 100 {goal.dir:.0f})")
+            return self.send(f"(kick 100 {self.shot_dir(w, goal):.0f})")
 
         #pase compañero adelantado (mas cerca de la porteria rival) y libre
         target = self.best_pass(w)
@@ -57,7 +66,7 @@ class Attacker(BasePlayer):
             self.set_state("PASS")
             self.m["kicks"] += 1
             self.m["passes"] += 1
-            power = clamp(target.dist * 2.5 + 10, 30, 100)  # a calibrar
+            power = clamp(target.dist * PASS_POWER_K + 10, 30, 100)  # a calibrar
             return self.send(f"(kick {power:.0f} {target.dir:.0f})")
 
         self.set_state("DRIBBLE")
@@ -66,6 +75,13 @@ class Attacker(BasePlayer):
             return self.send("(turn 45)")
         self.m["kicks"] += 1
         return self.send(f"(kick 30 {goal.dir:.0f})")
+    
+    def shot_dir(self, w: World, goal):
+        if TIRO_ESQUINA and w.pose:
+            self.m["aimed_shots"] += 1
+            y = shot_target([w.pose.absolute(o) for o in w.opps])
+            return w.pose.relative(52.5, y).dir
+        return goal.dir
 
     def best_pass(self, w: World):
         goal = w.opp_goal
@@ -95,7 +111,7 @@ class Attacker(BasePlayer):
         return True
 
     def support(self, w: World):
-        """Sin pelota orientarse a la pelota y avanzar hacia la porteria rival"""
+
         ball = w.ball
         if w.pose:
             bx, by = w.pose.absolute(ball)

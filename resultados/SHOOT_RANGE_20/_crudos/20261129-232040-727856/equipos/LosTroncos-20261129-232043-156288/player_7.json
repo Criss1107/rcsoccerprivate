@@ -1,0 +1,26 @@
+{
+  "team": "LosTroncos",
+  "role": "attacker",
+  "unum": 7,
+  "side": "r",
+  "status": "time_up",
+  "last_visual_cycle": 2999,
+  "seconds": 355.8,
+  "counters": {
+    "cycles": 2004,
+    "state_changes": 218,
+    "possession_cycles": 44,
+    "kicks": 44,
+    "passes": 1
+  },
+  "state_cycles": {
+    "RESTART": 9,
+    "SEARCH": 70,
+    "SUPPORT": 1380,
+    "CHASE": 490,
+    "PASS": 1,
+    "DRIBBLE": 43
+  },
+  "latency_ms_mean": 0.496,
+  "latency_ms_max": 1.222
+}

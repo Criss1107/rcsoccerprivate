@@ -1,0 +1,20 @@
+{
+  "team": "Visitante",
+  "role": "defender",
+  "unum": 2,
+  "side": "r",
+  "status": "time_up",
+  "last_visual_cycle": 2999,
+  "seconds": 30117.3,
+  "counters": {
+    "cycles": 2003,
+    "state_changes": 29
+  },
+  "state_cycles": {
+    "RESTART": 37,
+    "SEARCH": 27,
+    "COVER": 1930
+  },
+  "latency_ms_mean": 0.588,
+  "latency_ms_max": 1.306
+}
