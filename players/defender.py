@@ -11,15 +11,6 @@ else:
 
 ZONA_DEF = os.environ.get("ZONA_DEF", "0") == "1" #1 = defensa por zonas, marcaje y despeje a la banda
 KICKABLE = 1.0
-
-if __package__:
-    from .base_player import BasePlayer, player_cli
-    from .perception import World, dist_between
-else:
-    from base_player import BasePlayer, player_cli
-    from perception import World, dist_between
-
-KICKABLE = 1.0
 DEFENSE_LINE = 30.0 #distancia deseada a la propia porteria 
 ENGAGE_RANGE = 15.0 #si la pelota esta mas cerca el defensa mas cercano la ataca
 DEFENDER_NUMBERS = range(2, 6)
@@ -78,17 +69,7 @@ class Defender(BasePlayer):
             return self.send("(turn 60)")
 
         if ball.dist <= KICKABLE:
-            self.set_state("CLEAR")
-        if ZONA_DEF and w.pose:
-                d = w.pose.relative(*clear_target(w.pose.absolute(ball))).dir #a la banda
-        elif w.opp_goal is None and w.own_goal is None:
-            return self.send("(turn 55)")
-        else:
-                d = w.opp_goal.dir if w.opp_goal else norm_angle(w.own_goal.dir + 180)
-        self.m["kicks"] += 1            
-        self.m["clearances"] += 1
-        return self.send
-        (f"(kick 100 {d:.0f})")
+            return self.clear(w, ball)
 
         #defensa mas cercano a la pelota 
         i_am_closest = not any(
@@ -105,11 +86,24 @@ class Defender(BasePlayer):
         self.set_state("COVER")
         return self.cover(w)
 
+    def clear(self, w: World, ball):
+        self.set_state("CLEAR")
+        if ZONA_DEF and w.pose:
+            d = w.pose.relative(*clear_target(w.pose.absolute(ball))).dir #a la banda
+        elif w.opp_goal is None and w.own_goal is None:
+            return self.send("(turn 55)")
+        else:
+            d = w.opp_goal.dir if w.opp_goal else norm_angle(w.own_goal.dir + 180)
+        self.m["kicks"] += 1
+        self.m["clearances"] += 1
+        return self.send(f"(kick 100 {d:.0f})")
+
     def face_ball(self, ball):
         if abs(ball.dir) > 15:
             return self.send(f"(turn {ball.dir:.0f})")
-            def zone_cover(self, w: World):
-             bx, by = w.pose.absolute(w.ball)
+
+    def zone_cover(self, w: World):
+        bx, by = w.pose.absolute(w.ball)
         opps = [w.pose.absolute(o) for o in w.opps]
         tx, ty = defender_target(self.number, (bx, by), opps)
         dest = w.pose.relative(tx, ty)
@@ -123,11 +117,6 @@ class Defender(BasePlayer):
         ball = w.ball
         if ZONA_DEF and w.pose:
             return self.zone_cover(w)
-        if self.hold_line(w, ball_far=ball.dist > ENGAGE_RANGE):
-            return
-
-    def cover(self, w: World):
-        ball = w.ball
         if self.hold_line(w, ball_far=ball.dist > ENGAGE_RANGE):
             return
         if w.own_goal is not None: #linea correcta mirar la pelota
